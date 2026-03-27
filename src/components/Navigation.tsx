@@ -4,19 +4,20 @@ import { Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { ThemeToggle } from "./ThemeToggle";
 import logo from "@/assets/logo.png";
+import { useSiteContent } from "@/context/SiteContentContext";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { content } = useSiteContent();
 
   const navItems = [
-    { to: "/", label: "Strona główna" },
-    { to: "/about", label: "O nas" },
-    { to: "/services", label: "Usługi" },
+    { to: "/", label: "Start" },
+    { to: "/about", label: "O mnie" },
+    { to: "/services", label: "Oferta" },
     { to: "/pricing", label: "Cennik" },
     { to: "/portfolio", label: "Portfolio" },
-    { to: "/custom-offer", label: "Oferta indywidualna" },
     { to: "/contact", label: "Kontakt" },
-    { to: "/terms", label: "Regulamin" },
+    { to: "/admin", label: "Panel admina" },
   ];
 
   return (
@@ -24,8 +25,8 @@ const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <NavLink to="/" className="flex items-center gap-2 text-xl font-bold text-primary hover:text-primary-dark transition-colors">
-            <img src={logo} alt="DEW-Komp Logo" className="w-10 h-10" />
-            <span>DEW-Komp</span>
+            <img src={logo} alt={`${content.profile.name} logo`} className="w-10 h-10" />
+            <span>{content.profile.name}</span>
           </NavLink>
 
           {/* Desktop Navigation */}

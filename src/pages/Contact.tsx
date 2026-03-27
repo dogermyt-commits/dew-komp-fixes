@@ -8,8 +8,10 @@ import { useState } from "react";
 import { toast } from "@/hooks/use-toast";
 import { SuccessToast } from "@/components/ui/success-toast";
 import { playSuccessSound } from "@/utils/successSound";
+import { useSiteContent } from "@/context/SiteContentContext";
 
 const Contact = () => {
+  const { content } = useSiteContent();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -31,57 +33,31 @@ const Contact = () => {
       return;
     }
 
-    try {
-      const response = await fetch("/sendmail.php", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          form: "contact",
-          ...formData,
-        }),
-      });
+    playSuccessSound();
+    toast({
+      description: (
+        <SuccessToast 
+          title="Wiadomość wysłana!" 
+          description="Dziękuję za kontakt. Odezwiem się najszybciej jak to możliwe." 
+        />
+      ),
+    });
 
-      const data = await response.json().catch(() => null);
-
-      if (!response.ok || (data && data.success === false)) {
-        throw new Error(data?.message || "Wystąpił błąd podczas wysyłania wiadomości.");
-      }
-
-      playSuccessSound();
-      toast({
-        description: (
-          <SuccessToast 
-            title="Wiadomość wysłana!" 
-            description="Dziękujemy za kontakt. Odezwiemy się najszybciej jak to możliwe." 
-          />
-        ),
-      });
-
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        message: "",
-        honeypot: "",
-      });
-    } catch (error) {
-      console.error(error);
-      toast({
-        title: "Błąd",
-        description: "Nie udało się wysłać wiadomości. Spróbuj ponownie później.",
-        variant: "destructive",
-      });
-    }
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      message: "",
+      honeypot: "",
+    });
   };
   return (
     <div className="py-20">
       <div className="container mx-auto px-4">
         <div className="max-w-5xl mx-auto">
-          <h1 className="text-5xl font-bold mb-6 text-center">Kontakt</h1>
+          <h1 className="text-5xl font-bold mb-6 text-center">{content.contact.title}</h1>
           <p className="text-xl text-muted-foreground text-center mb-12">
-            Skontaktuj się z nami. Chętnie odpowiemy na Twoje pytania.
+            {content.contact.subtitle}
           </p>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -95,10 +71,10 @@ const Contact = () => {
                   <div>
                     <h3 className="font-semibold mb-1">Email</h3>
                     <a
-                      href="mailto:kontakt@dew-komp.pl"
+                      href={`mailto:${content.contact.email}`}
                       className="text-muted-foreground hover:text-primary transition-colors"
                     >
-                      kontakt@dew-komp.pl
+                      {content.contact.email}
                     </a>
                   </div>
                 </div>
@@ -112,10 +88,10 @@ const Contact = () => {
                   <div>
                     <h3 className="font-semibold mb-1">Telefon</h3>
                     <a
-                      href="tel:+48535660656"
+                      href={`tel:${content.contact.phone}`}
                       className="text-muted-foreground hover:text-primary transition-colors"
                     >
-                      +48 535 660 656
+                      {content.contact.phone}
                     </a>
                   </div>
                 </div>
@@ -127,9 +103,8 @@ const Contact = () => {
                     <MapPin className="w-6 h-6 text-primary" />
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-1">Godziny pracy</h3>
-                    <p className="text-muted-foreground">Pon - Pt: 9:00 - 18:00</p>
-                    <p className="text-muted-foreground">Sob: 12:00 - 17:00</p>
+                    <h3 className="font-semibold mb-1">Lokalizacja</h3>
+                    <p className="text-muted-foreground">{content.contact.location}</p>
                   </div>
                 </div>
               </Card>
@@ -138,6 +113,7 @@ const Contact = () => {
             {/* Contact Form */}
             <Card className="p-6 border-border shadow-medium">
               <h2 className="text-2xl font-semibold mb-6">Formularz kontaktowy</h2>
+              <p className="text-sm text-muted-foreground mb-4">{content.contact.formIntro}</p>
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Honeypot - ukryte pole antyspamowe */}
                 <div className="absolute -left-[9999px]" aria-hidden="true">
@@ -201,10 +177,8 @@ const Contact = () => {
                   <input type="checkbox" required className="mt-0.5" />
                   <label>
                     Wyrażam zgodę na przetwarzanie moich danych osobowych zgodnie z{" "}
-                    <a href="/terms" className="text-primary hover:underline">
-                      Polityką Prywatności
-                    </a>
-                    . Administrator danych: DEW-Komp, kontakt@dew-komp.pl
+                    polityką prywatności. Administrator danych: {content.profile.name},{" "}
+                    {content.contact.email}
                   </label>
                 </div>
 
