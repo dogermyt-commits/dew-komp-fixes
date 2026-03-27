@@ -2,54 +2,24 @@ import { Card } from "@/components/ui/card";
 import { CheckCircle, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { useSiteContent } from "@/context/SiteContentContext";
 
 const Pricing = () => {
-  const pricingItems = [
-    {
-      title: "Instalacja BIOS-u + sprawdzenie",
-      price: "120 zł",
-      description: "Aktualizacja lub reinstalacja BIOS wraz z weryfikacją poprawności działania",
-    },
-    {
-      title: "Instalacja Windows + sprawdzenie",
-      price: "100 zł",
-      description: "Czysty system operacyjny z podstawową konfiguracją i weryfikacją",
-    },
-    {
-      title: "Instalacja Windows + diagnostyka",
-      price: "350 zł",
-      description: "System Windows wraz z kompleksową diagnostyką sprzętu i oprogramowania",
-    },
-    {
-      title: "Kompletny pakiet komputerowy",
-      price: "500 zł",
-      description: "Zamówienie części + złożenie komputera + instalacja Windows + aktywacja + diagnostyka + testy wydajnościowe",
-      featured: true,
-    },
-    {
-      title: "Czyszczenie i konserwacja",
-      price: "80 zł",
-      description: "Czyszczenie wnętrza komputera, wymiana pasty termoprzewodzącej i podstawowa konserwacja",
-    },
-  ];
+  const { content } = useSiteContent();
 
   return (
     <div className="py-20">
       <div className="container mx-auto px-4">
         <div className="max-w-5xl mx-auto">
-          <h1 className="text-5xl font-bold mb-6 text-center">Cennik</h1>
-          <p className="text-xl text-muted-foreground text-center mb-12">
-            Przejrzyste i konkurencyjne ceny usług
-          </p>
+          <h1 className="text-5xl font-bold mb-6 text-center">{content.pricing.title}</h1>
+          <p className="text-xl text-muted-foreground text-center mb-12">{content.pricing.subtitle}</p>
 
           <div className="grid md:grid-cols-2 gap-6 mb-12">
-            {pricingItems.map((item, index) => (
+            {content.pricing.items.map((item) => (
               <Card
-                key={index}
+                key={item.title}
                 className={`p-6 hover:shadow-large transition-all ${
-                  item.featured
-                    ? "border-primary shadow-medium md:col-span-2"
-                    : "border-border"
+                  item.featured ? "border-primary shadow-medium md:col-span-2" : "border-border"
                 }`}
               >
                 <div className="flex items-start gap-3 mb-4">
@@ -66,17 +36,13 @@ const Pricing = () => {
 
           <Card className="p-8 bg-muted border-border text-center">
             <Mail className="w-12 h-12 text-primary mx-auto mb-4" />
-            <h2 className="text-2xl font-bold mb-4">Nie widzisz dla siebie oferty?</h2>
+            <h2 className="text-2xl font-bold mb-4">Potrzebujesz indywidualnej wyceny?</h2>
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Każdy komputer i sytuacja są inne. Jeśli potrzebujesz usługi, której nie ma w cenniku, 
-              lub chcesz poznać szczegóły - napisz do nas. Przygotujemy indywidualną wycenę.
+              Opisz swój projekt, a przygotuję propozycję dopasowaną do Twojego budżetu i potrzeb.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="bg-primary hover:bg-primary-dark">
-                <Link to="/contact">Napisz do nas</Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link to="/custom-offer">Oferta indywidualna</Link>
+                <Link to="/contact">Napisz do mnie</Link>
               </Button>
             </div>
           </Card>

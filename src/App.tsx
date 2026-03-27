@@ -14,10 +14,9 @@ import Services from "./pages/Services";
 import Pricing from "./pages/Pricing";
 import Portfolio from "./pages/Portfolio";
 import Contact from "./pages/Contact";
-import CustomOffer from "./pages/CustomOffer";
-import Terms from "./pages/Terms";
-import LogoTool from "./pages/LogoTool";
 import NotFound from "./pages/NotFound";
+import Admin from "./pages/Admin";
+import { SiteContentProvider } from "./context/SiteContentContext";
 
 const queryClient = new QueryClient();
 
@@ -55,9 +54,7 @@ const AppContent = () => {
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/custom-offer" element={<CustomOffer />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/logo-tool" element={<LogoTool />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
@@ -79,9 +76,11 @@ const App = () => {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
-          <AppContent />
-        </BrowserRouter>
+        <SiteContentProvider>
+          <BrowserRouter>
+            <AppContent />
+          </BrowserRouter>
+        </SiteContentProvider>
       </TooltipProvider>
     </ThemeProvider>
   </QueryClientProvider>
